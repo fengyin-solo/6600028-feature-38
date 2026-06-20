@@ -79,6 +79,16 @@ export const useFluidStore = defineStore('fluid', {
       this.stop()
       this.initSimulation(this.currentPreset)
     },
+    restoreRecommended() {
+      this.stop()
+      this.initSimulation(PRESETS[0])
+    },
+    restoreCurrentPresetParams() {
+      this.stop()
+      this.params = { ...DEFAULT_PARAMS, ...this.currentPreset.params }
+      this.particleCount = this.currentPreset.particleCount
+      this.initSimulation(this.currentPreset)
+    },
     stepOnce() {
       if (!this.engine || this.isRunning) return
       const subSteps = 3
